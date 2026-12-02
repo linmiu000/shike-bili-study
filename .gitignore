@@ -1,0 +1,10 @@
+node_modules/
+work/
+outputs/
+.env
+.env.*
+*.log
+*备份*.json
+*backup*.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "拾课 · B站学习续航",
+  "version": "0.7.5",
+  "description": "分别保留新学与复习断点，提供听力节点、逐次回退及区间循环。数据保存在本机。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "unlimitedStorage", "scripting"],
+  "host_permissions": ["https://api.bilibili.com/*", "https://www.bilibili.com/*", "https://dict.youdao.com/*", "https://www.oxfordlearnersdictionaries.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "打开拾课学习面板", "default_popup": "panel.html"},
+  "content_scripts": [
+    {"matches": ["https://www.bilibili.com/*"], "js": ["widget-guard.js"], "run_at": "document_start"},
+    {"matches": ["https://www.bilibili.com/*"], "js": ["probe.js"], "world": "MAIN", "run_at": "document_idle"},
+    {"matches": ["https://www.bilibili.com/*"], "js": ["core.js", "appearance.js", "listening.js", "word-ui.js", "widget-layout.js", "widget-view.js", "content.js"], "run_at": "document_idle"}
+  ],
+  "options_page": "panel.html"
+}
